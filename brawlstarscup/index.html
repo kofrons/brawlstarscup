@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRAWL STARS | SCHOOL CUP 2026</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --accent-red: #8b0000;
+            --bg-dark: #020202;
+            --card-bg: rgba(15, 15, 15, 0.95);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Typography --- */
+        .font-brawl { font-family: 'Bangers', cursive; letter-spacing: 2px; }
+        .font-cyber { font-family: 'Orbitron', sans-serif; }
+
+        /* --- Advanced Animations --- */
+        @keyframes scanline {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(1000%); }
+        }
+        .scanline {
+            position: fixed; top: 0; left: 0; width: 100%; height: 2px;
+            background: rgba(255, 0, 0, 0.1);
+            animation: scanline 8s linear infinite;
+            pointer-events: none; z-index: 100;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+        .animate-pulse-red { animation: pulse-red 2s infinite; }
+
+        /* --- UI Components --- */
+        .glass-panel {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-panel:hover {
+            border-color: var(--primary-red);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .red-btn {
+            background: linear-gradient(45deg, var(--accent-red), var(--primary-red));
+            clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+            transition: all 0.3s;
+        }
+        .red-btn:hover {
+            filter: brightness(1.2);
+            transform: scale(1.02);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-red); }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+
+    <nav class="fixed top-0 w-full z-[1000] bg-black/90 backdrop-blur-xl border-b border-red-900/50 py-4 px-8">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-red-600 flex items-center justify-center border-2 border-white rotate-3 shadow-[0_0_15px_rgba(255,0,0,0.5)]">
+                    <span class="font-black text-white text-xl">B</span>
+                </div>
+                <span class="text-2xl md:text-3xl font-brawl tracking-widest text-white uppercase italic">Brawl <span class="text-red-600">Cup</span> 2026</span>
+            </div>
+            <div class="hidden lg:flex items-center gap-10 font-cyber text-[10px] tracking-[0.4em] font-bold">
+                <a href="#info" class="hover:text-red-600 transition">INFO</a>
+                <a href="#register" class="hover:text-red-600 transition">REGISTRACE</a>
+                <a href="#bracket" class="hover:text-red-600 transition">PAVOUK</a>
+                <a href="#mvp" class="hover:text-red-600 transition text-red-500">MVP_VOTE</a>
+                <a href="#stream" class="bg-red-600 px-4 py-1 text-white animate-pulse">LIVE</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <i data-lucide="shield-check" class="text-red-600 w-5 h-5"></i>
+                <span class="text-[10px] font-cyber font-bold text-zinc-500 hidden sm:block uppercase tracking-widest">U13_OFFICIAL</span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-20 px-6 overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-30" style="background-image: radial-gradient(circle at center, #ff0000 0%, transparent 75%);"></div>
+        
+        <div class="relative z-10 text-center space-y-2">
+            <div class="flex items-center justify-center gap-2 mb-4">
+                <span class="h-[1px] w-12 bg-red-600"></span>
+                <p class="font-cyber text-red-500 tracking-[0.5em] text-xs font-bold uppercase">Tournament Protocol Initialized</p>
+                <span class="h-[1px] w-12 bg-red-600"></span>
+            </div>
+            <h1 class="font-brawl text-8xl md:text-[15rem] leading-[0.8] text-white drop-shadow-[0_0_80px_rgba(255,0,0,0.4)] uppercase italic">Brawl</h1>
+            <h1 class="font-brawl text-7xl md:text-[11rem] leading-[0.8] text-red-600 mt-2 uppercase italic">Stars</h1>
+            
+            <div class="mt-12 flex flex-col items-center gap-8">
+                <div class="glass-panel p-6 border-l-4 border-l-red-600 max-w-lg">
+                    <p class="text-lg font-medium italic text-zinc-300">"Největší školní turnaj v U13 startuje. Máš dostatek skillu na to, abys ovládl arénu?"</p>
+                </div>
+                
+                <div class="flex gap-8 md:gap-16">
+                    <div class="text-center group">
+                        <div id="d" class="text-6xl font-black font-cyber group-hover:text-red-600 transition">00</div>
+                        <div class="text-zinc-500 text-[10px] font-bold tracking-[0.3em]">DNÍ</div>
+                    </div>
+                    <div class="text-center group">
+                        <div id="h" class="text-6xl font-black font-cyber group-hover:text-red-600 transition">00</div>
+                        <div class="text-zinc-500 text-[10px] font-bold tracking-[0.3em]">HODIN</div>
+                    </div>
+                    <div class="text-center group">
+                        <div id="m" class="text-6xl font-black font-cyber text-red-600">00</div>
+                        <div class="text-zinc-500 text-[10px] font-bold tracking-[0.3em]">MINUT</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="max-w-7xl mx-auto px-6 space-y-48 py-20">
+
+        <section id="info" class="grid lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <h3 class="text-6xl font-brawl italic uppercase"><span class="text-red-600">Info</span> o Turnaji</h3>
+                <div class="space-y-6 text-zinc-400 font-medium text-lg leading-relaxed">
+                    <p>Brawl Stars School Cup 2026 je prestižní turnaj pro všechny studenty. Hrajeme formát <span class="text-white font-bold uppercase">3 vs 3</span> ve vybraných módech.</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4"><i data-lucide="check-circle-2" class="text-red-600"></i> Místo: Budova U13 (Aula)</li>
+                        <li class="flex items-center gap-4"><i data-lucide="check-circle-2" class="text-red-600"></i> Datum: 10. června 2026</li>
+                        <li class="flex items-center gap-4"><i data-lucide="check-circle-2" class="text-red-600"></i> Stream: Kick.com/BrawlSchoolCup</li>
+                    </ul>
+                </div>
+                <div class="p-6 bg-red-600/10 border border-red-600/20 rounded-xl">
+                    <h4 class="font-cyber text-xs text-red-500 mb-2 font-black uppercase tracking-widest italic">Prize Pool</h4>
+                    <p class="text-3xl font-brawl italic uppercase text-white">Speciální trofej + 2000 Gemy</p>
+                </div>
+            </div>
+
+            <div class="glass-panel p-10 relative overflow-hidden group">
+                <div class="absolute top-0 right-0 p-4 opacity-20"><i data-lucide="cpu" class="w-20 h-20 text-red-600"></i></div>
+                <h4 class="font-cyber text-[10px] text-red-600 font-black mb-8 tracking-[0.5em] uppercase italic">AI_Tactical_Analysis</h4>
+                
+                <div class="space-y-10 relative z-10">
+                    <div>
+                        <div class="flex justify-between mb-4">
+                            <span class="text-sm font-bold uppercase tracking-widest text-zinc-500">Vítězný potenciál</span>
+                            <span id="win-perc" class="text-4xl font-black font-cyber text-red-600 italic">0%</span>
+                        </div>
+                        <div class="h-2 w-full bg-zinc-900 rounded-full overflow-hidden border border-white/5">
+                            <div id="win-bar" class="h-full bg-gradient-to-r from-red-900 to-red-600 transition-all duration-1000 shadow-[0_0_10px_rgba(255,0,0,0.5)]" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 text-[10px] font-cyber uppercase tracking-widest text-zinc-500 font-bold">
+                        <div class="p-4 border border-white/5 bg-black/40">Aggression: <span class="text-white">HIGH</span></div>
+                        <div class="p-4 border border-white/5 bg-black/40">Defense: <span class="text-white">MEDIUM</span></div>
+                    </div>
+
+                    <button onclick="simulateAI()" class="w-full py-4 border border-red-600/30 text-white font-cyber text-[10px] font-bold tracking-[0.4em] uppercase hover:bg-red-600 transition duration-500">Spustit AI Simulaci</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="register" class="relative">
+            <div class="absolute -top-40 -right-40 w-96 h-96 bg-red-600/5 blur-[120px] rounded-full"></div>
+            
+            <div class="text-center mb-16 space-y-4">
+                <h2 class="text-7xl font-brawl italic uppercase">Vstup do <span class="text-red-600">Boje</span></h2>
+                <p class="text-zinc-500 font-cyber text-xs tracking-[0.3em] font-bold uppercase">Vyplň přihlášku a uvidíme se v aréně</p>
+            </div>
+
+            <div class="glass-panel p-8 md:p-16 rounded-none relative z-10">
+                <form id="regForm" action="https://formspree.io/f/xlgwqplo" method="POST" class="space-y-16">
+                    <input type="hidden" name="_replyto" value="kofronadam235@student.voskh.cz">
+                    <input type="hidden" name="_subject" value="NOVÁ REGISTRACE: BRAWL STARS SCHOOL CUP">
+                    
+                    <div class="grid md:grid-cols-2 gap-12">
+                        <div class="space-y-4">
+                            <label class="font-cyber text-[10px] text-red-600 font-black tracking-[0.3em] uppercase italic">Název Týmu</label>
+                            <input type="text" name="Team_Name" placeholder="Zadej jméno týmu..." class="w-full bg-transparent border-b-2 border-zinc-800 p-4 text-3xl font-black uppercase focus:border-red-600 outline-none transition placeholder:text-zinc-800" required>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="font-cyber text-[10px] text-zinc-500 font-black tracking-[0.3em] uppercase italic">Školní Email (Kapitán)</label>
+                            <input type="email" name="Captain_Email" placeholder="vas@student.voskh.cz" class="w-full bg-transparent border-b-2 border-zinc-800 p-4 text-xl outline-none focus:border-white transition" required>
+                        </div>
+                    </div>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <script>
+                            const roles = ["KAPITÁN", "HRÁČ 2", "HRÁČ 3"];
+                            roles.forEach((role, i) => {
+                                document.write(`
+                                    <div class="p-8 bg-zinc-900/40 border border-white/5 hover:border-red-600/50 transition-all group">
+                                        <div class="flex justify-between items-center mb-8">
+                                            <span class="text-[10px] font-black text-red-600 uppercase italic tracking-widest underline underline-offset-8">${role}</span>
+                                            <i data-lucide="crosshair" class="w-4 h-4 text-zinc-700 group-hover:text-red-600 transition"></i>
+                                        </div>
+                                        <div class="space-y-6">
+                                            <input type="text" name="Hrac${i+1}_Nick" placeholder="HERNÍ NICK" class="w-full bg-transparent border-b border-zinc-800 p-2 outline-none focus:border-red-600 font-bold uppercase text-sm tracking-widest" required>
+                                            <div class="space-y-2">
+                                                <label class="text-[9px] font-bold text-zinc-600 uppercase">Main Brawler</label>
+                                                <select name="Hrac${i+1}_Brawler" class="brawler-select w-full bg-black text-[10px] p-3 rounded-none border border-zinc-800 focus:border-red-600 outline-none transition uppercase font-bold tracking-widest cursor-pointer">
+                                                    <option value="">VYBER POSTAVU...</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `);
+                            });
+                        </script>
+                    </div>
+
+                    <div class="flex flex-col items-center gap-8">
+                        <button type="submit" class="red-btn w-full md:w-2/3 py-10 text-4xl font-brawl text-white uppercase tracking-[0.2em] animate-pulse-red shadow-2xl">
+                            Odeslat Přihlášku
+                        </button>
+                        <div id="status" class="font-cyber text-sm font-black italic tracking-widest"></div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="stream" class="space-y-12">
+            <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+                <div class="space-y-2">
+                    <h2 class="text-5xl font-brawl italic uppercase italic">Live <span class="text-red-600">Stream</span></h2>
+                    <p class="text-zinc-500 font-cyber text-[10px] tracking-[0.3em] font-bold">KICK.COM / BRAWL_SCHOOL_CUP</p>
+                </div>
+                <a href="https://kick.com" target="_blank" class="px-8 py-3 bg-[#53FC18] text-black font-black font-cyber text-[10px] tracking-widest hover:scale-110 transition rounded-full uppercase">Sledovat na Kicku</a>
+            </div>
+
+            <div class="aspect-video glass-panel relative group overflow-hidden bg-black flex items-center justify-center border-2 border-red-900/30">
+                <div class="absolute inset-0 bg-gradient-to-t from-red-600/10 to-transparent"></div>
+                <div class="relative z-10 text-center space-y-6">
+                    <div class="w-24 h-24 bg-red-600 rounded-full flex items-center justify-center mx-auto cursor-pointer hover:scale-125 transition duration-500 shadow-[0_0_30px_rgba(255,0,0,0.4)]">
+                        <i data-lucide="play" class="w-10 h-10 text-white fill-white"></i>
+                    </div>
+                    <p class="font-cyber text-[10px] tracking-[0.5em] text-white font-black uppercase opacity-60">Stream začíná 10.6. v 09:00</p>
+                </div>
+                <div class="absolute inset-0 pointer-events-none opacity-10 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black py-24 border-t border-red-900/20 text-center px-6">
+        <div class="max-w-4xl mx-auto space-y-12">
+            <h5 class="text-4xl font-brawl italic uppercase tracking-[0.3em]"><span class="text-red-600">Brawl</span> Cup 2026</h5>
+            <div class="flex justify-center gap-12 text-zinc-600">
+                <i data-lucide="instagram" class="hover:text-red-600 cursor-pointer transition w-8 h-8"></i>
+                <i data-lucide="twitch" class="hover:text-red-600 cursor-pointer transition w-8 h-8"></i>
+                <i data-lucide="youtube" class="hover:text-red-600 cursor-pointer transition w-8 h-8"></i>
+            </div>
+            <div class="space-y-4">
+                <p class="text-[10px] font-cyber text-zinc-800 tracking-[0.5em] uppercase font-bold">
+                    Tento web je vytvořen pomocí AI pro školní projekt. Všechna práva vyhrazena.
+                </p>
+                <p class="text-[9px] font-cyber text-red-900 uppercase font-black tracking-widest underline italic">
+                    kofronadam235@student.voskh.cz
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Inicializace ikon
+        lucide.createIcons();
+
+        // 1. Kompletní seznam 99 Brawlerů
+        const BRAWLERS = [
+            "Sirius", "Ollie", "Meow", "Shade", "Juju", "Kenji", "Moe", "Clancy", "Berry", "Draco", "Lily", "Angelo", "Melodie", "Larry & Lawrie", "Mico", "Charlie", "Pearl", "Hank", "Maisie", "R-T", "Mandy", "Buster", "Sam", "Otis", "Janet", "Eve", "Fang", "Lola", "Ash", "Buzz", "Belle", "Ruffs", "Lou", "Colette", "Gale", "Surge", "Cordelius", "Chester", "Meg", "Amber", "Sandy", "Leon", "Crow", "Spike", "Kit", "Chuck", "Doug", "Willow", "Gray", "Gus", "Bonnie", "Grom", "Griff", "Edgar", "Nani", "Bea", "Bibi", "Frank", "Pam", "Piper", "Stu", "Emz", "Bo", "Tick", "8-Bit", "Dynamike", "Jessie", "Brock", "Colt", "Bull", "Nita", "Shelly", "El Primo", "Barley", "Poco", "Rosa", "Rico", "Darryl", "Penny", "Carl", "Jacky", "Mortis", "Tara", "Gene", "Max", "Mr. P", "Sprout", "Byron", "Squeak", "Zane", "Hades", "Viper", "Koda", "Finley", "Tessa", "Roxie", "Nox"
+        ].sort();
+
+        // Naplnění výběru postav
+        const selects = document.querySelectorAll('.brawler-select');
+        selects.forEach(s => {
+            BRAWLERS.forEach(b => {
+                let opt = document.createElement('option');
+                opt.value = b;
+                opt.innerText = b.toUpperCase();
+                s.appendChild(opt);
+            });
+        });
+
+        // 2. Countdown Engine
+        const targetDate = new Date("June 10, 2026 09:00:00").getTime();
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+            document.getElementById('d').innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById('h').innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById('m').innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        }
+        setInterval(updateTimer, 1000); updateTimer();
+
+        // 3. AI Simulátor
+        function simulateAI() {
+            const perc = Math.floor(Math.random() * 95) + 5;
+            const bar = document.getElementById('win-bar');
+            const text = document.getElementById('win-perc');
+            bar.style.width = perc + '%';
+            text.innerText = perc + '%';
+        }
+
+        // 4. Form Submission (Produkční odesílání na tvůj e-mail)
+        const form = document.getElementById('regForm');
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const status = document.getElementById('status');
+            status.innerHTML = "<span class='text-zinc-600 animate-pulse'>ODESÍLÁM DATA NA SERVER...</span>";
+            
+            const response = await fetch(e.target.action, {
+                method: 'POST',
+                body: new FormData(e.target),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                status.innerHTML = "<span class='text-[#53FC18]'>PŘIHLÁŠKA ÚSPĚŠNĚ ODESLÁNA!</span>";
+                form.reset();
+                setTimeout(() => { status.innerHTML = ""; }, 5000);
+            } else {
+                status.innerHTML = "<span class='text-red-600 uppercase font-black'>CHYBA PŘI ODESÍLÁNÍ.</span>";
+            }
+        };
+
+        // Scroll Reveal efekt
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) nav.classList.add('bg-black', 'py-2');
+            else nav.classList.remove('bg-black', 'py-2');
+        });
+    </script>
+</body>
+</html>
